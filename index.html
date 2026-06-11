@@ -8,7 +8,6 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background: #0a0a0a;
       color: #fff;
       font-family: 'Segoe UI', sans-serif;
       height: 100vh;
@@ -16,14 +15,44 @@
       align-items: center;
       justify-content: center;
       text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Two background images stacked */
+    .bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .bg-instruments {
+      background: url('https://raw.githubusercontent.com/mikealem7/nj/main/Gemini_Generated_Image_kwczjwkwczjwkwcz.png') center/cover no-repeat;
+      opacity: 0.55;
+    }
+
+    .bg-market {
+      background: url('https://raw.githubusercontent.com/mikealem7/nj/main/Screenshot%202026-06-11%2012.06.11%20PM.png') center/cover no-repeat;
+      opacity: 0.2;
+      mix-blend-mode: screen;
+    }
+
+    /* Dark overlay so text stays readable */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 1;
     }
 
     .container {
+      position: relative;
+      z-index: 2;
       padding: 60px 80px;
-      border: 1px solid rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
       border-radius: 16px;
-      background: rgba(255,255,255,0.04);
-      backdrop-filter: blur(10px);
+      background: rgba(0,0,0,0.45);
+      backdrop-filter: blur(12px);
     }
 
     h1 {
@@ -42,15 +71,21 @@
     p {
       margin-top: 20px;
       font-size: 1.25rem;
-      color: rgba(255,255,255,0.5);
+      color: rgba(255,255,255,0.65);
       letter-spacing: 0.05em;
     }
   </style>
 </head>
 <body>
+
+  <div class="bg bg-instruments"></div>
+  <div class="bg bg-market"></div>
+  <div class="overlay"></div>
+
   <div class="container">
     <h1>Hello, <span>Mike</span>, was good.</h1>
     <p>Hope everything is going well!</p>
   </div>
+
 </body>
 </html>
