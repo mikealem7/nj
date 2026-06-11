@@ -4,12 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hello, Mike</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       color: #fff;
-      font-family: 'Segoe UI', sans-serif;
+      font-family: 'Orbitron', sans-serif;
       height: 100vh;
       display: flex;
       align-items: center;
@@ -19,7 +20,6 @@
       overflow: hidden;
     }
 
-    /* Two background images stacked */
     .bg {
       position: fixed;
       inset: 0;
@@ -28,51 +28,145 @@
 
     .bg-instruments {
       background: url('Gemini_Generated_Image_kwczjwkwczjwkwcz.png') center/cover no-repeat;
-      opacity: 0.55;
+      opacity: 0.5;
     }
 
     .bg-market {
       background: url('Screenshot 2026-06-11 12.06.11 PM.png') center/cover no-repeat;
-      opacity: 0.2;
+      opacity: 0.55;
       mix-blend-mode: screen;
     }
 
-    /* Dark overlay so text stays readable */
+    /* Subtle dark overlay */
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.45);
+      background: rgba(0, 5, 20, 0.55);
       z-index: 1;
+    }
+
+    /* Scanlines */
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 3px,
+        rgba(0, 0, 0, 0.08) 3px,
+        rgba(0, 0, 0, 0.08) 4px
+      );
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Animated grid */
+    .grid {
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(rgba(0,200,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,200,255,0.05) 1px, transparent 1px);
+      background-size: 50px 50px;
+      z-index: 2;
+      pointer-events: none;
+      animation: gridPulse 6s ease-in-out infinite;
+    }
+
+    @keyframes gridPulse {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
     }
 
     .container {
       position: relative;
-      z-index: 2;
+      z-index: 3;
       padding: 60px 80px;
-      border: 1px solid rgba(255,255,255,0.15);
-      border-radius: 16px;
-      background: rgba(0,0,0,0.45);
-      backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 200, 255, 0.3);
+      border-radius: 4px;
+      background: rgba(0, 5, 20, 0.55);
+      backdrop-filter: blur(10px);
+      box-shadow:
+        0 0 30px rgba(0, 200, 255, 0.15),
+        inset 0 0 30px rgba(0, 200, 255, 0.05);
     }
+
+    /* Animated border corners */
+    .container::before, .container::after {
+      content: '';
+      position: absolute;
+      width: 20px; height: 20px;
+      border-color: #00c8ff;
+      border-style: solid;
+    }
+    .container::before { top: -2px; left: -2px; border-width: 2px 0 0 2px; }
+    .container::after  { bottom: -2px; right: -2px; border-width: 0 2px 2px 0; }
+
+    .tag {
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      color: #00c8ff;
+      margin-bottom: 18px;
+      opacity: 0.7;
+      animation: blink 3s step-end infinite;
+    }
+
+    @keyframes blink { 50% { opacity: 0.2; } }
 
     h1 {
-      font-size: clamp(2rem, 6vw, 4.5rem);
-      font-weight: 700;
-      letter-spacing: 0.02em;
+      font-size: clamp(1.8rem, 5vw, 4rem);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.1;
     }
 
-    h1 span {
-      background: linear-gradient(135deg, #00c6ff, #a855f7);
+    h1 .static { color: rgba(255,255,255,0.85); }
+
+    h1 .name {
+      background: linear-gradient(135deg, #00c8ff, #a855f7, #ff006e);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
+      filter: drop-shadow(0 0 12px rgba(0,200,255,0.6));
+      animation: glow 3s ease-in-out infinite;
+    }
+
+    @keyframes glow {
+      0%, 100% { filter: drop-shadow(0 0 10px rgba(0,200,255,0.6)); }
+      50%       { filter: drop-shadow(0 0 25px rgba(168,85,247,0.9)); }
+    }
+
+    .divider {
+      margin: 24px auto;
+      width: 180px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #00c8ff, transparent);
     }
 
     p {
-      margin-top: 20px;
-      font-size: 1.25rem;
-      color: rgba(255,255,255,0.65);
-      letter-spacing: 0.05em;
+      font-size: 0.85rem;
+      letter-spacing: 0.25em;
+      color: rgba(0, 200, 255, 0.6);
+      text-transform: uppercase;
+    }
+
+    /* Floating particles */
+    .particle {
+      position: fixed;
+      width: 2px; height: 2px;
+      border-radius: 50%;
+      animation: rise linear infinite;
+      opacity: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    @keyframes rise {
+      0%   { transform: translateY(100vh); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 1; }
+      100% { transform: translateY(-10vh); opacity: 0; }
     }
   </style>
 </head>
@@ -81,11 +175,35 @@
   <div class="bg bg-instruments"></div>
   <div class="bg bg-market"></div>
   <div class="overlay"></div>
+  <div class="scanlines"></div>
+  <div class="grid"></div>
 
   <div class="container">
-    <h1>Hello, <span>Mike</span>, was good.</h1>
-    <p>Hope everything is going well!</p>
+    <div class="tag">// system online //</div>
+    <h1>
+      <span class="static">Hello, </span><span class="name">Mike</span><span class="static">,</span><br>
+      <span class="static">Was Good.</span>
+    </h1>
+    <div class="divider"></div>
+    <p>Hope everything is going well</p>
   </div>
+
+  <script>
+    const colors = ['#00c8ff', '#a855f7', '#ff006e'];
+    for (let i = 0; i < 40; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.cssText = `
+        left: ${Math.random() * 100}%;
+        width: ${Math.random() * 2 + 1}px;
+        height: ${Math.random() * 2 + 1}px;
+        background: ${colors[Math.floor(Math.random() * colors.length)]};
+        animation-duration: ${Math.random() * 10 + 8}s;
+        animation-delay: ${Math.random() * 12}s;
+      `;
+      document.body.appendChild(p);
+    }
+  </script>
 
 </body>
 </html>
